@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doctor Report Scanner</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1> Report Scanner</h1>
+<!-- card-layout -->
+<div class="card-container">
+    <div class="card" onclick="openModal('cameraModal')">
+        <h3>Camera Capture</h3>
+        <p>Tap to open camera and capture report</p>
+    </div>
+    <div class="card" onclick="openModal('manualModal')">
+        <h3>Manual Input</h3>
+        <p>Enter values manually</p>
+    </div>
+    <div class="card" onclick="openModal('fileModal')">
+        <h3>Upload File</h3>
+        <p>Upload image report</p>
+    </div>
+</div>
+
+<!-- camera -->
+<div id="cameraModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('cameraModal')">&times;</span>
+        <video id="video" autoplay></video>
+        <canvas id="canvas" style="display:none;"></canvas>
+        <img id="cameraPreview" src="" width="400" alt="img">
+        <div>
+            <button onclick="retakeCamera()">Retake</button>
+        </div>
+        <div class="results">
+            <p>Risk %: <span id="cameraRisk">0</span></p>
+            <p>Category: <span id="cameraCategory">Low</span></p>
+            <p>Details Detected %: <span id="cameraDetails">0</span></p>
+            <p>Short Details: <span id="cameraShortDetails">-</span></p>
+        </div>
+    </div>
+</div>
+
+<!-- input -->
+<div id="manualModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('manualModal')">&times;</span>
+        <form id="manualForm">
+            <input type="number" name="age" placeholder="Age">
+            <input type="number" name="bp" placeholder="BP">
+            <input type="number" name="cholesterol" placeholder="Cholesterol">
+            <input type="number" name="hdl" placeholder="HDL">
+            <input type="number" name="ldl" placeholder="LDL">
+            <input type="number" name="triglycerides" placeholder="Triglycerides">
+            <input type="number" name="pulse" placeholder="Heart Rate">
+            <select name="smoking">
+                <option value="no">Smoking: No</option>
+                <option value="yes">Smoking: Yes</option>
+            </select>
+            <select name="diabetes">
+                <option value="no">Diabetes: No</option>
+                <option value="yes">Diabetes: Yes</option>
+            </select>
+            <select name="family_history">
+                <option value="no">Family History: No</option>
+                <option value="yes">Family History: Yes</option>
+            </select>
+            <button type="submit">Calculate</button>
+        </form>
+        <div class="results">
+            <p>Risk %: <span id="manualRisk">0</span></p>
+            <p>Category: <span id="manualCategory">Low</span></p>
+            <p>Details Detected %: <span id="manualDetails">0</span></p>
+            <p>Short Details: <span id="manualShortDetails">-</span></p>
+        </div>
+    </div>
+</div>
+<!-- file -->
+<div id="fileModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('fileModal')">&times;</span>
+        <input type="file" id="reportFile">
+        <button onclick="processFile()">Process File</button>
+        <div class="results">
+            <p>Risk %: <span id="fileRisk">0</span></p>
+            <p>Category: <span id="fileCategory">Low</span></p>
+            <p>Details Detected %: <span id="fileDetails">0</span></p>
+            <p>Short Details: <span id="fileShortDetails">-</span></p>
+        </div>
+    </div>
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>

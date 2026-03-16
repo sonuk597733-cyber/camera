@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Risk Result</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Heart Risk Analysis Result</h1>
+
+        <div class="result-section">
+            <h2>Extracted Text:</h2>
+            <pre>{{ text }}</pre>
+
+            <h2>Risk Level:</h2>
+            <p class="risk {{ risk|lower|replace(' ', '-') }}">{{ risk }}</p>
+        </div>
+
+        <a href="/" class="back-button">← Scan Another Report</a>
+    </div>
+</body>
+
+</html>
